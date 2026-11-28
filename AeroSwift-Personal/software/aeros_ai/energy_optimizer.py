@@ -154,7 +154,7 @@ class EnergyOptimizer:
     # Aerodynamic constants for AeroSwift-Personal
     MTOW_KG            = 850.0
     WING_AREA_M2       = 12.0
-    ASPECT_RATIO       = 8.2 / 1.5    # wingspan / mean chord
+    ASPECT_RATIO       = 8.2 ** 2 / 12.0  # wingspan^2 / wing area
     OSWALD_EFFICIENCY  = 0.85
     CD0                = 0.025         # Zero-lift drag coefficient
     RHO_SEA_LEVEL      = 1.225         # kg/m³

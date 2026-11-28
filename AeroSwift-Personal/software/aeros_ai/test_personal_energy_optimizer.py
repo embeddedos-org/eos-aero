@@ -42,6 +42,17 @@ def _cruise_inputs(alt_m):
     return state, energy
 
 
+def test_aspect_ratio_matches_wing_geometry():
+    """ASPECT_RATIO must equal wingspan^2 / wing_area (the standard definition).
+
+    The README gives wingspan = 8.2 m and wing area = 12 m^2, so
+    AR = 8.2^2 / 12.0 = 5.6033...  The Transit optimizer already uses this
+    formula; the Personal should too.
+    """
+    expected = 8.2 ** 2 / 12.0  # 5.6033...
+    assert EnergyOptimizer.ASPECT_RATIO == pytest.approx(expected, rel=1e-6)
+
+
 @pytest.mark.parametrize("alt_m", [0.0, 1200.0, 3000.0])
 def test_best_range_speed_within_max_cruise_speed(alt_m):
     speed = EnergyOptimizer().compute_best_range_speed(alt_m)
