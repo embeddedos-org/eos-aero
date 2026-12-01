@@ -46,3 +46,19 @@ def test_airframe_constants_match_as10_spec():
     assert opt.MTOW_KG == AS10_MTOW_KG
     assert opt.WING_AREA_M2 == AS10_WING_AREA_M2
     assert opt.ASPECT_RATIO == pytest.approx(AS10_WINGSPAN_M ** 2 / AS10_WING_AREA_M2)
+
+
+AS10_MAX_CRUISE_SPEED_MS = 240.0 / 3.6  # 66.67 m/s — README "Max Cruise Speed"
+
+
+@pytest.mark.parametrize("alt_m", [0.0, 1500.0, 3000.0])
+def test_best_range_speed_within_max_cruise_speed(alt_m):
+    speed = EnergyOptimizer().compute_best_range_speed(alt_m)
+    assert speed <= AS10_MAX_CRUISE_SPEED_MS
+
+
+@pytest.mark.parametrize("alt_m", [0.0, 1500.0, 3000.0])
+def test_best_range_speed_not_clipped_below_max(alt_m):
+    """The optimizer must not cap the speed below the AS-10's actual max."""
+    speed = EnergyOptimizer().compute_best_range_speed(alt_m)
+    assert speed > 55.0, "speed should not be clipped at 55 m/s (AS-1/2 limit)"
