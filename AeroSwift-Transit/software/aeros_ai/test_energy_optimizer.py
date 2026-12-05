@@ -62,3 +62,35 @@ def test_best_range_speed_not_clipped_below_max(alt_m):
     """The optimizer must not cap the speed below the AS-10's actual max."""
     speed = EnergyOptimizer().compute_best_range_speed(alt_m)
     assert speed > 55.0, "speed should not be clipped at 55 m/s (AS-1/2 limit)"
+
+
+def _cruise_rpm_at(alt_m):
+    state, energy = _cruise_inputs()
+    state.alt_m = alt_m
+    cmd = EnergyOptimizer().optimize(state, energy, vertical_speed_ms=0.0, motors_active=True)
+    return cmd.recommended_speed_ms, cmd.cruise_rpm_target
+
+
+def test_cruise_rpm_follows_recommended_speed():
+    """A higher recommended airspeed must give a higher cruise RPM.
+
+    The AS-10's best-range speed is above 55 m/s at every altitude, so a
+    speed-to-RPM map that tops out at 55 m/s pins the RPM at its maximum.
+    """
+    low_speed, low_rpm = _cruise_rpm_at(0.0)
+    high_speed, high_rpm = _cruise_rpm_at(1500.0)
+    assert low_speed < high_speed
+    assert low_rpm < high_rpm
+
+
+def test_cruise_rpm_reaches_maximum_only_at_max_cruise_speed():
+    opt = EnergyOptimizer()
+    state, energy = _cruise_inputs()
+    cmd = opt.optimize(state, energy, vertical_speed_ms=0.0, motors_active=True)
+    assert cmd.recommended_speed_ms < AS10_MAX_CRUISE_SPEED_MS
+    assert cmd.cruise_rpm_target < 2800
+    # At altitude the best-range speed hits the clamp, and only then is the
+    # cruise RPM at its maximum.
+    speed, rpm = _cruise_rpm_at(3000.0)
+    assert speed == pytest.approx(AS10_MAX_CRUISE_SPEED_MS)
+    assert rpm == 2800

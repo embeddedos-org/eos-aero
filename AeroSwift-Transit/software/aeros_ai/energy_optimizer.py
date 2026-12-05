@@ -208,8 +208,9 @@ class EnergyOptimizer:
         vtol_rpms = [0] * self.NUM_VTOL_MOTORS
 
         # Compute cruise RPM target based on desired speed
-        # Simplified: RPM scales linearly with desired airspeed
-        cruise_rpm = int(np.interp(best_speed, [20.0, 55.0], [800, 2800]))
+        # Simplified: RPM scales linearly with desired airspeed, up to the
+        # maximum cruise RPM at the AS-10's max cruise speed
+        cruise_rpm = int(np.interp(best_speed, [20.0, self.MAX_CRUISE_SPEED_MS], [800, 2800]))
 
         # Enable regen if descending
         regen = vertical_speed_ms < -0.5
