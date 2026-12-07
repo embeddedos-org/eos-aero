@@ -24,7 +24,16 @@ AircraftState = _mod.AircraftState
 EnergyOptimizer = _mod.EnergyOptimizer
 EnergyState = _mod.EnergyState
 
+AS12_WINGSPAN_M = 8.2
+AS12_WING_AREA_M2 = 12.0
 AS12_MAX_CRUISE_SPEED_MS = 180.0 / 3.6  # 50 m/s
+
+
+def test_aspect_ratio_matches_wing_geometry():
+    """Aspect ratio must equal wingspan^2 / wing_area, not an approximation."""
+    opt = EnergyOptimizer()
+    expected = AS12_WINGSPAN_M ** 2 / AS12_WING_AREA_M2
+    assert opt.ASPECT_RATIO == pytest.approx(expected)
 
 
 def _cruise_inputs(alt_m):
