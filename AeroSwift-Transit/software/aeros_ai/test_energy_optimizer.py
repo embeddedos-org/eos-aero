@@ -83,6 +83,37 @@ def test_cruise_rpm_follows_recommended_speed():
     assert low_rpm < high_rpm
 
 
+def test_cruise_rpm_tracks_speed_and_not_altitude(monkeypatch):
+    """The RPM map must key off the recommended speed, not the altitude.
+
+    test_cruise_rpm_follows_recommended_speed varies altitude, which moves
+    the recommended speed with it, so an RPM calculation accidentally keyed
+    to altitude would satisfy it. Here the altitude is held fixed and only
+    the recommended speed changes, which an altitude-keyed map cannot pass.
+    """
+    state, energy = _cruise_inputs()
+    state.alt_m = 1000.0  # fixed for every sample below
+
+    def rpm_for_recommended_speed(speed_ms):
+        monkeypatch.setattr(
+            EnergyOptimizer,
+            "compute_best_range_speed",
+            lambda self, altitude_m: speed_ms,
+        )
+        cmd = EnergyOptimizer().optimize(
+            state, energy, vertical_speed_ms=0.0, motors_active=True
+        )
+        assert cmd.recommended_speed_ms == pytest.approx(speed_ms)
+        return cmd.cruise_rpm_target
+
+    slow_rpm = rpm_for_recommended_speed(40.0)
+    fast_rpm = rpm_for_recommended_speed(60.0)
+    assert slow_rpm < fast_rpm, (
+        f"at a fixed {state.alt_m} m, 40 m/s gave {slow_rpm} RPM and "
+        f"60 m/s gave {fast_rpm} RPM; the map is not following the speed"
+    )
+
+
 def test_cruise_rpm_reaches_maximum_only_at_max_cruise_speed():
     opt = EnergyOptimizer()
     state, energy = _cruise_inputs()
