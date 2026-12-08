@@ -24,6 +24,8 @@ AircraftState = _mod.AircraftState
 EnergyOptimizer = _mod.EnergyOptimizer
 EnergyState = _mod.EnergyState
 
+AS12_WINGSPAN_M = 8.2
+AS12_WING_AREA_M2 = 12.0
 AS12_MAX_CRUISE_SPEED_MS = 180.0 / 3.6  # 50 m/s
 
 
@@ -62,8 +64,11 @@ def test_wing_geometry_matches_the_documented_spec():
     itself drifted. This pins the documented values: wingspan 8.2 m and
     wing area 12 m^2, giving AR = 5.6033...
     """
-    assert EnergyOptimizer.WINGSPAN_M == pytest.approx(8.2)
-    assert EnergyOptimizer.WING_AREA_M2 == pytest.approx(12.0)
+    assert EnergyOptimizer.WINGSPAN_M == pytest.approx(AS12_WINGSPAN_M)
+    assert EnergyOptimizer.WING_AREA_M2 == pytest.approx(AS12_WING_AREA_M2)
+    assert EnergyOptimizer.ASPECT_RATIO == pytest.approx(
+        AS12_WINGSPAN_M ** 2 / AS12_WING_AREA_M2
+    )
     assert EnergyOptimizer.ASPECT_RATIO == pytest.approx(5.6033, abs=1e-4)
 
 
