@@ -45,12 +45,26 @@ def _cruise_inputs(alt_m):
 def test_aspect_ratio_matches_wing_geometry():
     """ASPECT_RATIO must equal wingspan^2 / wing_area (the standard definition).
 
-    The README gives wingspan = 8.2 m and wing area = 12 m^2, so
-    AR = 8.2^2 / 12.0 = 5.6033...  The Transit optimizer already uses this
-    formula; the Personal should too.
+    Checked against the optimizer's own geometry constants rather than a
+    duplicated literal, so changing the wing area cannot leave a stale
+    aspect ratio behind. The Transit optimizer already uses this formula;
+    the Personal should too.
     """
-    expected = 8.2 ** 2 / 12.0  # 5.6033...
+    expected = EnergyOptimizer.WINGSPAN_M ** 2 / EnergyOptimizer.WING_AREA_M2
     assert EnergyOptimizer.ASPECT_RATIO == pytest.approx(expected, rel=1e-6)
+
+
+def test_wing_geometry_matches_the_documented_spec():
+    """The geometry constants must match the README.
+
+    test_aspect_ratio_matches_wing_geometry checks only that the formula
+    holds between the constants, so it would still pass if the geometry
+    itself drifted. This pins the documented values: wingspan 8.2 m and
+    wing area 12 m^2, giving AR = 5.6033...
+    """
+    assert EnergyOptimizer.WINGSPAN_M == pytest.approx(8.2)
+    assert EnergyOptimizer.WING_AREA_M2 == pytest.approx(12.0)
+    assert EnergyOptimizer.ASPECT_RATIO == pytest.approx(5.6033, abs=1e-4)
 
 
 @pytest.mark.parametrize("alt_m", [0.0, 1200.0, 3000.0])
