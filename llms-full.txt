@@ -208,7 +208,7 @@ A flight-rated AI accelerator exists now — verified 2026-10-05.
   (`eos` `docs/track1/accelerator-hal-profiles.md`, "large" tier).
 - **Sources:** AMD newsroom (sampling announcement);
   AMD DS946 Versal ACAP overview (package/mechanical).
-- **Catalog:** `eCAD-Hardware-Products` `parts/silicon/amd_xqrvc1902.json`.
+- **Catalog:** `ePhysicalAI-PCB-Hardware-Designs` `parts/silicon/amd_xqrvc1902.json`.
 
 ## Shortlist (track, don't commit)
 
@@ -256,6 +256,6 @@ tracked target and what is only a reference point:
   an aero target row. Its canonical roster entry lives in eAI's
   silicon roster (Genio family section), and the board-level
   watchlist entry (a Genio 720 eval board) lives in
-  eCAD-Hardware-Products' Incoming list. eos-aero cites it only
+  ePhysicalAI-PCB-Hardware-Designs' Incoming list. eos-aero cites it only
   where a comms or inference comparison needs the reference; it
   gets a row here only if an aero program actually selects it.
