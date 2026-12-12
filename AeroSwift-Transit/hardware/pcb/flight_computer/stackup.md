@@ -60,5 +60,5 @@ FCC-C (L9/L10/L11)   ──┘
 | HV Clearance | 6.0mm (800V creepage per IPC-2221B) |
 | Controlled Impedance | 50Ω single-ended, 100Ω differential |
 | Surface Finish | ENIG |
-| IPC Class | Class 3 Aerospace (DO-254 Level A) |
+| IPC Class | Class 3 Aerospace |
 | Conformal Coating | Acrylic, all assemblies |

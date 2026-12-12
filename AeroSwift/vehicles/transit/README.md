@@ -101,7 +101,7 @@ AeroSwift-Transit/
 * **V2X Comms:** Autotalks TEKTON3 (DSRC + C-V2X) + 5G mmWave modem
 
 ### Software
-* **AeroOS Core:** C++20 real-time flight control kernel, DO-178C Level A compliant design
+* **AeroOS Core:** C++20 real-time flight control kernel
 * **TMR Voting Module:** Hardware-enforced triple modular redundancy with Byzantine fault tolerance
 * **AI Route Optimizer:** PyTorch Lite model for city-wide route optimization and vertiport scheduling
 * **Fleet Manager:** Node.js microservice for multi-aircraft fleet coordination and vertiport APIs
@@ -173,7 +173,7 @@ The AeroSwift-Transit is designed for **vertiport-to-vertiport** commercial oper
 
 ## Contributing
 
-This is a proprietary American Group LLC product. Internal contributors should follow the [CONTRIBUTING.md](CONTRIBUTING.md) guidelines. Municipal and transit authority partnerships are welcome — contact partnerships@americangroupllc.com.
+This is a proprietary American Group LLC product. Internal contributors should follow the [contributing guidelines](../../../README.md#contributing) in the root README. Municipal and transit authority partnerships are welcome — contact partnerships@americangroupllc.com.
 
 ---
 

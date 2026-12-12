@@ -159,7 +159,7 @@ The AeroSwift-Personal employs a four-source energy architecture managed by the 
 
 ## Contributing
 
-This is a proprietary American Group LLC product. Internal contributors should follow the [CONTRIBUTING.md](CONTRIBUTING.md) guidelines. External academic collaborations are welcome — see [docs/academic/](docs/academic/) for white paper drafts.
+This is a proprietary American Group LLC product. Internal contributors should follow the [contributing guidelines](../../../README.md#contributing) in the root README. External academic collaborations are welcome — see [docs/academic/](docs/academic/) for white paper drafts.
 
 ---
 
