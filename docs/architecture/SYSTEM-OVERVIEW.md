@@ -17,6 +17,10 @@ eos-aero is the aerospace domain repository of EmbeddedOS (EoS). At c4df0d5 it h
 | Hardware design notes | [`AeroSwift/hardware/`](../../AeroSwift/hardware), [`AeroSwift-Personal/hardware/`](../../AeroSwift-Personal/hardware), [`AeroSwift-Transit/hardware/`](../../AeroSwift-Transit/hardware) | BOM CSVs and PCB stack-up markdown; the variant `cad/` and `antenna/` directories hold only `.gitkeep`, and no schematic or PCB layout exists |
 | Concept documents | Variant READMEs, [`AeroSwift/docs/`](../../AeroSwift/docs), `AeroSwift-*/docs/academic/` | Design targets, white-paper drafts, app design spec |
 | Knowledge-base seeds | [`docs/functional-safety.md`](../functional-safety.md), [`docs/silicon-targets.md`](../silicon-targets.md) | Hazard-log format, traceability shape, silicon shortlist; no safety case |
+| Renders | `AeroSwift*/assets/*.png` | Seven concept and system-architecture images, 30,335,513 bytes |
+| Repository process and CI | [`.github/`](../../.github), [`AGENTS.md`](../../AGENTS.md), generated agent scaffold, [`docs/wiki/`](../wiki) | Host build and test CI, linked-issue policy, contributor and agent rules, generated wiki |
+
+[COMPONENT-DESIGN.md](COMPONENT-DESIGN.md#subsystem-detail) describes 19 subsystems one level below these parts; the coverage table is at the end of the [README document index](README.md#subsystem-coverage).
 
 ## Out of scope
 
@@ -32,23 +36,27 @@ eos-aero is the aerospace domain repository of EmbeddedOS (EoS). At c4df0d5 it h
 flowchart TB
   subgraph aero["eos-aero (L10 domain package, research)"]
     web["web_app dashboard (simulated telemetry)"]
+    mob["mobile_app (not buildable)"]
     ai["aeros_ai energy models"]
     fw["firmware sketches (not buildable)"]
     hwdocs["BOMs and stack-ups"]
-    concept["Concept docs and seeds"]
+    concept["Concept docs, app spec, seeds"]
   end
   dev["Developer or researcher"] --> web
   dev --> ai
   gha["GitHub Actions: build.yml, linked-issue.yml"] --> web
   gha --> ai
   policy[".github linked-issue-policy.yml (pinned SHA)"] --> gha
-  hwrepo["ePhysicalAI-PCB-Hardware-Designs"] -.-|"target: owns board facts (ADR-206)"| hwdocs
+  stack["embeddedos-stack ecosystem.json"] -->|"lists eos-aero"| aero
+  hwrepo["ePhysicalAI-PCB-Hardware-Designs"] -.-|"target: owns board facts (ADR-206, EI34)"| hwdocs
   efw["eFirmware and eBoot"] -.-|"target: OTA path (EC09, EC16)"| fw
-  eosim["EoSim"] -.-|"target: simulation receipts (EC06)"| fw
-  eos["eos (HAL, drivers, net)"] -.-|"target: runtime base (ADR-206, ADR-207)"| fw
+  eosim["EoSim"] -.-|"target: simulation receipts (EC06, EI31)"| fw
+  eos["eos (HAL, drivers, net)"] -.-|"target: runtime base (ADR-206, ADR-207, EI31)"| fw
+  eai["eAI"] -.-|"target: model admission (EC11)"| ai
+  apps["eApps or gateway operator API"] -.-|"target: Operator UX home, unplaced"| web
 ```
 
-The dashed links are target relationships from the organisation design; none exists in code at c4df0d5.
+The dashed links are target relationships from the organisation design; none exists in code at c4df0d5. In the design's own diagrams eos-aero appears as no node: the closest positions are the runtime-plane layer range "L1-L10" in `diagrams/00-end-to-end-flow.mmd` and the "Idea: developer, researcher or product team" entry in `diagrams/01-ecosystem.mmd` (traceability in [README.md](README.md#design-flow-traceability)).
 
 ## Deployment or build targets
 
@@ -76,6 +84,7 @@ No deployment of the dashboard is defined in the repository; `pnpm start` runs t
 - **Hardware home (ADR-206).** AeroSwift board facts are registered in ePhysicalAI-PCB-Hardware-Designs and referenced from here by board ID.
 - **Runtime base (ADR-206, ADR-207).** Any flight or device software builds on `eos/hal`, `eos/drivers` and `eos/net`, with OTA through eFirmware and eBoot (EC09, EC16).
 - **Scoped domain evidence.** Capability register entry H11 asks for a specific intended function, hazards, simulation and hardware evidence, with no flight qualification inferred (gate G9).
+- **A place in the flow (EI31).** The design states how a domain package's firmware uses the eos runtime, which ADR-204 release scope it uses and whether its devices use EC10, EC17 and EC18; H11 and V1029 are allocated to backlog items or marked deferred. eos-aero co-owns EI31, EI27 and EI35.
 
 ## Gaps
 
@@ -84,4 +93,4 @@ No deployment of the dashboard is defined in the repository; `pnpm start` runs t
 | Variant READMEs state TMR "meeting ... FAA Part 135", autonomous operation and a fleet manager API that the code does not show | [`AeroSwift-Transit/README.md`](../../AeroSwift-Transit/README.md) sections "Safety Architecture" and "Fleet Operations"; [`AeroSwift/vehicles/transit/README.md`](../../AeroSwift/vehicles/transit/README.md); [`AeroSwift-Transit/software/fleet_manager/.gitkeep`](../../AeroSwift-Transit/software/fleet_manager/.gitkeep) | [eos-aero#40](https://github.com/embeddedos-org/eos-aero/issues/40) |
 | Status lines do not use the organisation maturity scale | [`AeroSwift/README.md`](../../AeroSwift/README.md) "Status: Active Design & Development"; variant READMEs "Version: 0.1.0-alpha" | [eos-aero#40](https://github.com/embeddedos-org/eos-aero/issues/40) |
 | Root README says eos-aero "builds on the EoS platform repositories"; no dependency on any organisation repository exists | [`README.md`](../../README.md) section "Where it fits in EoS"; no build manifest or import of eos, eBoot, eFirmware or EoSim in the tree | [eos-aero#40](https://github.com/embeddedos-org/eos-aero/issues/40) (README claims consistent with evidence) |
-| The end-to-end flow names eos-aero in no stage, so the design is silent on which stages a domain package uses | `end-to-end-flow.md` stages 1 to 12 "Owning repos" rows | [eos-aero#42](https://github.com/embeddedos-org/eos-aero/issues/42) |
+| The end-to-end flow names eos-aero in no stage, so the design is silent on which stages a domain package uses | `end-to-end-flow.md` stages 1 to 12 "Owning repos" rows; break item 29 | EI31; [eos-aero#42](https://github.com/embeddedos-org/eos-aero/issues/42) |
