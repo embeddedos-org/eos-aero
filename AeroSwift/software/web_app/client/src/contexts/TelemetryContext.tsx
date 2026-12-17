@@ -308,8 +308,8 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           }
           break;
         case "EMERGENCY_LAND":
-          vehicle.phase = "VTOL_LAND";
-          addLog(`${selectedModel}: EMERGENCY LANDING initiated. Descending immediately.`);
+          vehicle.phase = "TRANSITION_DOWN";
+          addLog(`${selectedModel}: EMERGENCY LANDING initiated. Decelerating for descent.`);
           break;
         case "CLIMATE":
           if (typeof params?.temp === "number") {
