@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useRef } from "react";
+import React, { createContext, useContext, useState, useEffect } from "react";
 
 export type FlightPhase =
   | "PREFLIGHT"
@@ -221,7 +221,6 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           } else {
             // Swap targets to loop back and forth
             const tempLat = as10.target_lat;
-            const tempLng = as10.target_lng;
             if (tempLat === SFO_COORDS.lat) {
               as10.target_lat = SF_COORDS.lat;
               as10.target_lng = SF_COORDS.lng;
