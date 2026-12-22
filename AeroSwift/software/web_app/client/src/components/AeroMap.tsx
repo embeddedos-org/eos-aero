@@ -165,7 +165,7 @@ export const AeroMap: React.FC = () => {
       <canvas ref={canvasRef} className="w-full h-full block" />
       <div className="absolute top-4 left-4 bg-background/80 backdrop-blur-md px-3 py-1.5 rounded border border-border text-xs font-mono text-primary flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        LIVE TELEMETRY MAP (SF BAY AREA)
+        SIMULATED TELEMETRY MAP (SF BAY AREA)
       </div>
     </div>
   );
