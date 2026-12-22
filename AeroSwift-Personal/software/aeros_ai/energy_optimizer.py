@@ -16,11 +16,14 @@ responsible for:
 
 from __future__ import annotations
 
+import logging
 import numpy as np
 import time
 from dataclasses import dataclass, field
 from typing import Optional
 from enum import Enum, auto
+
+logger = logging.getLogger(__name__)
 
 
 # ─── Data Structures ─────────────────────────────────────────────────────────
@@ -165,6 +168,7 @@ class EnergyOptimizer:
         self.wind_predictor  = WindPredictor()
         self.thermal_detector = ThermalDetector()
         self._mode = FlightMode.CRUISE
+        self._speed_capped = False
 
     def compute_best_range_speed(self, altitude_m: float) -> float:
         """
@@ -177,6 +181,15 @@ class EnergyOptimizer:
             (2 * self.MTOW_KG * 9.81) /
             (rho * self.WING_AREA_M2 * cl_opt)
         ) * 1.316  # Carson's factor: 1.316 × V_md
+        # Log changes only: this runs at 10 Hz and the cap can bind for hours
+        capped = bool(v_best_range > self.MAX_CRUISE_SPEED_MS)
+        if capped != self._speed_capped:
+            self._speed_capped = capped
+            logger.info(
+                "Cruise-speed cap %s: best-range speed %.1f m/s, cap %.1f m/s, altitude %.0f m",
+                "binding" if capped else "released",
+                v_best_range, self.MAX_CRUISE_SPEED_MS, altitude_m,
+            )
         return float(np.clip(v_best_range, 30.0, self.MAX_CRUISE_SPEED_MS))  # Clamp to safe envelope
 
     def optimize(
