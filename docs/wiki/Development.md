@@ -12,12 +12,20 @@ Before proposing a change, also review the [README](https://github.com/embeddedo
 
 ## Tests found in the default-branch tree
 
-`AeroSwift-Personal/docs/specs/.gitkeep`, `AeroSwift-Transit/docs/specs/.gitkeep`, `AeroSwift/docs/specs/app_design_spec.md`.
+- Web dashboard: `AeroSwift/software/web_app/client/src/**/*.test.ts` (vitest)
+- Energy optimizers: `AeroSwift-Personal/software/aeros_ai/test_*.py` and `AeroSwift-Transit/software/aeros_ai/test_*.py` (pytest)
 
 ## Documented test commands
 
-No test command was quoted here because no supported test command was found in a shell code block in the root README or contributing guide. Consult those files and the test paths below before running project-specific tooling.
+```bash
+# Web dashboard
+cd AeroSwift/software/web_app
+pnpm install --frozen-lockfile
+pnpm check && pnpm test && pnpm build
 
-## Verification baseline
+# Energy optimizers, from the repository root
+pip install numpy pytest
+pytest AeroSwift-Personal/software/aeros_ai AeroSwift-Transit/software/aeros_ai
+```
 
-This inventory comes from `master` at [`14bdc06a8326`](https://github.com/embeddedos-org/eos-aero/commit/14bdc06a8326d2a4238ee362c1d610cbfdfad34a) and found 3 test-related paths among 161 files. Re-check the source tree when that commit is no longer current.
+CI runs the same checks; see [`.github/workflows`](https://github.com/embeddedos-org/eos-aero/tree/master/.github/workflows).
