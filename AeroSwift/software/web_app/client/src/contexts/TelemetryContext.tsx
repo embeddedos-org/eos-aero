@@ -262,6 +262,8 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         case "ARM":
           if (vehicle.is_locked) {
             addLog(`${selectedModel}: ERROR - Cannot arm while doors are locked.`);
+          } else if (vehicle.phase !== "SHUTDOWN") {
+            addLog(`${selectedModel}: ERROR - Cannot arm. System is already armed.`);
           } else {
             vehicle.is_armed = true;
             vehicle.phase = "PREFLIGHT";
