@@ -97,14 +97,14 @@ class WindPredictor:
         self._trend = self.beta * (self._level - prev_level) + (1 - self.beta) * self._trend
 
         # One-step-ahead forecast
-        return self._level + self._trend
+        return self.forecast_ms
 
     @property
     def forecast_ms(self) -> float:
         """Return the current one-step-ahead wind speed forecast."""
         if self._level is None:
             return 0.0
-        return self._level + self._trend
+        return max(0.0, self._level + self._trend)  # a speed is never negative
 
 
 # ─── Thermal Updraft Detector ────────────────────────────────────────────────
