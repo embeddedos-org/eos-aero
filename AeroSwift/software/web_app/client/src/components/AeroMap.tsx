@@ -136,10 +136,10 @@ export const AeroMap: React.FC = () => {
       // Label vehicle
       ctx.fillStyle = "#FFFFFF";
       ctx.font = "bold 11px Inter";
-      ctx.fillText(activeVehicle.model, current.x + 15, current.y - 10);
+      ctx.fillText(activeVehicle.model, current.x + 15, current.y - 24);
       ctx.fillStyle = "rgba(255, 255, 255, 0.6)";
       ctx.font = "10px JetBrains Mono";
-      ctx.fillText(`${Math.round(activeVehicle.altitude)}m | ${Math.round(activeVehicle.airspeed)}km/h`, current.x + 15, current.y + 4);
+      ctx.fillText(`${Math.round(activeVehicle.altitude)}m | ${Math.round(activeVehicle.airspeed)}km/h`, current.x + 15, current.y - 12);
 
       animationId = requestAnimationFrame(drawMap);
     };
