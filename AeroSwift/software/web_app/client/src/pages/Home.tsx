@@ -8,28 +8,20 @@ import {
   Battery,
   Compass,
   Navigation,
-  Wind,
   Lock,
   Unlock,
   Power,
-  Flame,
   Thermometer,
-  Eye,
-  Sliders,
   Radio,
-  FileText,
-  Activity,
   ArrowUp,
   ArrowDown,
   RefreshCw
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { toast } from "sonner";
 
 export default function Home() {
   const {
-    vehicles,
     selectedModel,
     setSelectedModel,
     activeVehicle,
