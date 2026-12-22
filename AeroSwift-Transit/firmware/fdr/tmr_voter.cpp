@@ -19,6 +19,7 @@
 #include <cmath>
 #include <cstdint>
 #include <optional>
+#include <string>
 #include "fdr/tmr_voter.hpp"
 #include "fdr/fault_logger.hpp"
 #include "drivers/parachute_driver.hpp"
@@ -43,9 +44,6 @@ TmrResult TmrVoter::vote(
     const FlightCommand& cmd_b,
     const FlightCommand& cmd_c
 ) {
-    const std::array<const FlightCommand*, 3> cmds = {&cmd_a, &cmd_b, &cmd_c};
-    std::array<bool, 3> agree = {false, false, false};
-
     // Check pairwise agreement
     bool ab_agree = commands_agree(cmd_a, cmd_b);
     bool ac_agree = commands_agree(cmd_a, cmd_c);
