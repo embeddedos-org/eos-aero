@@ -35,6 +35,7 @@ export interface VehicleState {
   is_armed: boolean;
   cabin_temp: number;
   wing_folded: boolean;
+  returning_home?: boolean; // set by RTH; the vehicle lands on arrival
 }
 
 interface TelemetryContextType {
@@ -218,6 +219,10 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             as10.lng += (dLng / dist) * 0.0003;
             as10.heading = (Math.atan2(dLng, dLat) * 180) / Math.PI;
             if (as10.heading < 0) as10.heading += 360;
+          } else if (as10.returning_home) {
+            as10.returning_home = false;
+            as10.phase = "TRANSITION_DOWN";
+            addLog("AS-10: Home vertiport reached. Initiating TRANSITION_DOWN.");
           } else {
             // Swap targets to loop back and forth
             const tempLat = as10.target_lat;
@@ -290,6 +295,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             addLog(`${selectedModel}: ERROR - Cannot takeoff. System must be armed first.`);
           } else {
             vehicle.phase = "VTOL_TAKEOFF";
+            vehicle.returning_home = false;
             vehicle.wing_folded = true;
             // Fly back to SF from SFO; from anywhere else, fly to SFO
             const dest = isAt(vehicle, SFO_COORDS) ? SF_COORDS : SFO_COORDS;
@@ -302,6 +308,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           if (vehicle.phase === "CRUISE" || vehicle.phase === "THERMAL_GLIDE") {
             vehicle.target_lat = SF_COORDS.lat;
             vehicle.target_lng = SF_COORDS.lng;
+            vehicle.returning_home = true;
             addLog(`${selectedModel}: Return to Home (RTH) initiated. Heading to home base.`);
           } else {
             addLog(`${selectedModel}: ERROR - RTH only available in cruise phase.`);
