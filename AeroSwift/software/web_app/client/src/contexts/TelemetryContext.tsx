@@ -256,6 +256,10 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           addLog(`${selectedModel}: Cabin doors locked.`);
           break;
         case "UNLOCK":
+          if (vehicle.altitude > 0) {
+            addLog(`${selectedModel}: ERROR - Cannot unlock cabin doors in flight.`);
+            break;
+          }
           vehicle.is_locked = false;
           addLog(`${selectedModel}: Cabin doors unlocked.`);
           break;
