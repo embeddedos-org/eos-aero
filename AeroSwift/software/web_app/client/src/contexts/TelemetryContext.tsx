@@ -236,6 +236,9 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           stepVerticalPhases(as10, addLog);
         }
 
+        as1.battery_soc = Math.max(0, as1.battery_soc);
+        as10.battery_soc = Math.max(0, as10.battery_soc);
+
         updated["AS-1/2"] = as1;
         updated["AS-10"] = as10;
         return updated;
