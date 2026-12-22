@@ -57,7 +57,7 @@ export default function App() {
     setIsArmed(!isArmed);
     Alert.alert(
       isArmed ? "Propulsion Disarmed" : "Propulsion Armed",
-      isArmed ? "Motors shut down safely." : "Pre-flight diagnostics passed. Ready for VTOL."
+      isArmed ? "Simulation only: no motors were stopped." : "Simulation only: no pre-flight diagnostics were run."
     );
   };
 
