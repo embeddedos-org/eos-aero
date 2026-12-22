@@ -119,6 +119,18 @@ bool TmrVoter::commands_agree(
     const FlightCommand& a,
     const FlightCommand& b
 ) const {
+    // Every comparison with NaN is false, so without this check a computer that
+    // outputs NaN would agree with all the others
+    const auto finite = [](const FlightCommand& c) {
+        for (const auto thrust : c.motor_thrust_pct) {
+            if (!std::isfinite(thrust)) return false;
+        }
+        return std::isfinite(c.target_lat) && std::isfinite(c.target_lon) &&
+               std::isfinite(c.target_roll_deg) && std::isfinite(c.target_pitch_deg) &&
+               std::isfinite(c.target_yaw_deg);
+    };
+    if (!finite(a) || !finite(b)) return false;
+
     // Check position setpoint agreement
     float pos_diff = std::sqrt(
         std::pow(a.target_lat - b.target_lat, 2) +
