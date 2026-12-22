@@ -111,9 +111,9 @@ export default function Home() {
             <div className="hidden md:flex flex-col items-end text-right">
               <span className="text-xs font-mono text-emerald-400 flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-                API GATEWAY ONLINE
+                SIMULATED TELEMETRY
               </span>
-              <span className="text-[10px] text-muted-foreground font-mono">LATENCY: 12ms</span>
+              <span className="text-[10px] text-muted-foreground font-mono">NO VEHICLE LINK</span>
             </div>
           </div>
         </div>
