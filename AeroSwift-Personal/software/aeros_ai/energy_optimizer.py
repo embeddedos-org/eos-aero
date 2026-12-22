@@ -211,6 +211,9 @@ class EnergyOptimizer:
         # Simplified: RPM scales linearly with desired airspeed
         cruise_rpm = int(np.interp(best_speed, [20.0, 55.0], [800, 2800]))
 
+        if thermal_available:
+            cruise_rpm = 0  # glide_mode means motors off
+
         # Enable regen if descending
         regen = vertical_speed_ms < -0.5
 
