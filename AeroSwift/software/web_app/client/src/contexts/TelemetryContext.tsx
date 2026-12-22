@@ -308,6 +308,10 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           }
           break;
         case "EMERGENCY_LAND":
+          if (vehicle.phase === "SHUTDOWN" || vehicle.phase === "PREFLIGHT") {
+            addLog(`${selectedModel}: ERROR - Emergency landing only available in flight.`);
+            break;
+          }
           vehicle.phase = "VTOL_LAND";
           addLog(`${selectedModel}: EMERGENCY LANDING initiated. Descending immediately.`);
           break;

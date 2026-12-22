@@ -232,7 +232,7 @@ export default function Home() {
               <Button
                 variant="destructive"
                 onClick={() => sendControlCommand("EMERGENCY_LAND")}
-                disabled={activeVehicle.phase === "SHUTDOWN"}
+                disabled={activeVehicle.phase === "SHUTDOWN" || activeVehicle.phase === "PREFLIGHT"}
                 className="w-full text-xs font-mono font-bold flex gap-2 items-center justify-center glow-crimson"
               >
                 <ShieldAlert className="w-4 h-4" /> EMERGENCY DESCENT
