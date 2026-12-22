@@ -84,12 +84,9 @@ pnpm dev
 ```
 
 ### 4.2 Running the Mobile App
-To run the React Native mobile app via Expo:
-```bash
-cd software/mobile_app
-pnpm install
-npx expo start
-```
+The mobile app cannot be run from this repository yet. `software/mobile_app`
+contains only `App.tsx`; there is no `package.json` or Expo project. The file
+needs `react-native` and `lucide-react-native`.
 
 ---
 
