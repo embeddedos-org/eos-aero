@@ -76,6 +76,7 @@ function stepVerticalPhases(v: VehicleState, addLog: (msg: string) => void) {
     }
   } else if (v.phase === "TRANSITION_UP") {
     v.airspeed += 5;
+    v.altitude += v.vertical_speed;
     v.motor_power = 180000;
     v.battery_soc -= 0.03;
     if (v.airspeed >= 120) {
