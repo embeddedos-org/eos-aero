@@ -61,7 +61,7 @@ The Mobile App is the **Personal Owner Companion**, built using **React Native +
    * **Quick Waypoint:** Tap on a map to send the drone to a specific location autonomously.
    * **Return to Home (RTH):** One-tap recall button.
 3. **Security & Sentry Mode:**
-   * Live feed from the 8× 4K perimeter cameras.
+   * Live feed from the 6× 4K perimeter cameras.
    * Push notifications for proximity alerts or unauthorized movement.
 4. **Digital Key & Account:**
    * Secure Bluetooth Low Energy (BLE) and NFC digital key pairing.
