@@ -57,7 +57,7 @@ enum class FlightPhase : uint8_t {
 
 // ─── Main Entry Point ────────────────────────────────────────────────────────
 
-int main() {
+int run() {
     // Initialize hardware drivers
     ImuDriver imu(ImuDriver::Config{
         .device    = "/dev/spi0",
@@ -164,3 +164,7 @@ int main() {
 }
 
 } // namespace aeros
+
+int main() {
+    return aeros::run();
+}
