@@ -16,6 +16,11 @@ async function startServer() {
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
 
+  // Vite puts a content hash in these file names, so they never change
+  app.use(
+    "/assets",
+    express.static(path.join(staticPath, "assets"), { immutable: true, maxAge: "1y" }),
+  );
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
