@@ -25,7 +25,7 @@ The AeroSwift platform addresses this limitation through a hybrid VTOL + fixed-w
 
 ## 2. System Architecture
 
-The AeroSwift-Personal (AS-1/2) employs a tandem-boom configuration with a central fuselage, foldable high-aspect-ratio wings (AR = 5.5), and eight vertically-oriented VTOL lift motors embedded in dual aerodynamic booms. Two rear push-pull propellers provide cruise thrust. The transition from VTOL to cruise is managed by the AeroOS GNC subsystem, which gradually throttles the VTOL motors as wing-generated lift exceeds aircraft weight.
+The AeroSwift-Personal (AS-1/2) employs a tandem-boom configuration with a central fuselage, foldable high-aspect-ratio wings (AR = 5.6), and eight vertically-oriented VTOL lift motors embedded in dual aerodynamic booms. Two rear push-pull propellers provide cruise thrust. The transition from VTOL to cruise is managed by the AeroOS GNC subsystem, which gradually throttles the VTOL motors as wing-generated lift exceeds aircraft weight.
 
 ### 2.1 Propulsion System
 
