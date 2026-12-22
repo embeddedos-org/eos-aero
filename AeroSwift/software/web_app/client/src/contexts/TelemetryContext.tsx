@@ -288,6 +288,8 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         case "TAKEOFF":
           if (!vehicle.is_armed) {
             addLog(`${selectedModel}: ERROR - Cannot takeoff. System must be armed first.`);
+          } else if (vehicle.phase !== "PREFLIGHT") {
+            addLog(`${selectedModel}: ERROR - Takeoff only available in preflight phase.`);
           } else {
             vehicle.phase = "VTOL_TAKEOFF";
             vehicle.wing_folded = true;
