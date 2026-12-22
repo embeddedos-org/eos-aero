@@ -162,7 +162,12 @@ export const AeroMap: React.FC = () => {
 
   return (
     <div className="relative w-full h-full min-h-[350px] rounded-lg overflow-hidden border border-border">
-      <canvas ref={canvasRef} className="w-full h-full block" />
+      <canvas
+        ref={canvasRef}
+        role="img"
+        aria-label={`Map: ${activeVehicle.model}, ${activeVehicle.phase}, at ${activeVehicle.lat.toFixed(3)}, ${activeVehicle.lng.toFixed(3)}`}
+        className="w-full h-full block"
+      />
       <div className="absolute top-4 left-4 bg-background/80 backdrop-blur-md px-3 py-1.5 rounded border border-border text-xs font-mono text-primary flex items-center gap-2">
         <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
         LIVE TELEMETRY MAP (SF BAY AREA)
