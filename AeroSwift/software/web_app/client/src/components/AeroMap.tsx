@@ -4,6 +4,9 @@ import { useTelemetry } from "@/contexts/TelemetryContext";
 export const AeroMap: React.FC = () => {
   const { activeVehicle } = useTelemetry();
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  // Read by the draw loop, so a telemetry tick does not restart it.
+  const vehicleRef = useRef(activeVehicle);
+  vehicleRef.current = activeVehicle;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -28,6 +31,8 @@ export const AeroMap: React.FC = () => {
     };
 
     const drawMap = () => {
+      const activeVehicle = vehicleRef.current;
+
       // Clear with deep navy gradient
       ctx.fillStyle = "#0B0F19";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -158,7 +163,7 @@ export const AeroMap: React.FC = () => {
       cancelAnimationFrame(animationId);
       window.removeEventListener("resize", resizeCanvas);
     };
-  }, [activeVehicle]);
+  }, []);
 
   return (
     <div className="relative w-full h-full min-h-[350px] rounded-lg overflow-hidden border border-border">
