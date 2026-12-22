@@ -37,6 +37,7 @@ namespace aeros {
 static constexpr uint32_t GNC_LOOP_HZ       = 1000;   // 1 kHz hard real-time GNC loop
 static constexpr uint32_t AI_OPTIMIZER_HZ   = 10;     // 10 Hz AI energy optimization
 static constexpr uint32_t TELEMETRY_HZ      = 50;     // 50 Hz telemetry broadcast
+static_assert(GNC_LOOP_HZ % TELEMETRY_HZ == 0, "telemetry must be a whole number of GNC cycles");
 static constexpr uint8_t  NUM_VTOL_MOTORS   = 8;
 static constexpr uint8_t  NUM_CRUISE_MOTORS = 2;
 static constexpr float    MAX_TILT_ANGLE_DEG = 30.0f; // Max safe tilt during transition
@@ -105,6 +106,7 @@ int main() {
     // ─── Main Control Loop ────────────────────────────────────────────────
     FlightPhase phase = FlightPhase::PREFLIGHT;
     std::atomic<bool> running{true};
+    uint32_t cycle = 0;
 
     while (running.load()) {
         // 1. Read sensor data (1 kHz)
@@ -157,7 +159,9 @@ int main() {
         motors.apply(cmds);
 
         // 6. Publish telemetry at 50 Hz
-        ros_node.publish_telemetry(nav_state, ems.get_status(), phase);
+        if (cycle++ % (GNC_LOOP_HZ / TELEMETRY_HZ) == 0) {
+            ros_node.publish_telemetry(nav_state, ems.get_status(), phase);
+        }
     }
 
     return 0;
