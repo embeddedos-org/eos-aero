@@ -1,5 +1,5 @@
 Reference,Description,Manufacturer,MPN,Quantity,Unit,Unit_Cost_USD,Total_Cost_USD,Category,Notes
-U1,Rockchip RK3588S SoC (6-core ARM + 32-TOPS NPU),Rockchip,RK3588S,1,EA,85.00,85.00,Flight Computer,Main AeroOS processor
+U1,Rockchip RK3588S SoC (8-core ARM + 6-TOPS NPU),Rockchip,RK3588S,1,EA,85.00,85.00,Flight Computer,Main AeroOS processor
 U2,STM32H7B3ZIT6 ARM Cortex-M7 280MHz,STMicroelectronics,STM32H7B3ZIT6,2,EA,18.50,37.00,Flight Computer,Hard real-time motor co-processor (dual)
 U3,Autotalks TEKTON3 V2X Transceiver,Autotalks,TEKTON3,1,EA,120.00,120.00,Communications,DSRC + C-V2X sidelink
 U4,Epson G362P IMU (6-DOF ±300deg/s ±8g),Seiko Epson,G362P,2,EA,95.00,190.00,Sensors,Primary + backup IMU

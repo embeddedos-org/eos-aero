@@ -60,7 +60,7 @@ AeroSwift/
 ### 3.1 Embedded & Avionics (Firmware)
 * **Real-Time Kernel:** C++20 with ROS 2 Humble middleware running on FreeRTOS.
 * **TMR Voter:** Hardware-enforced triple modular redundancy voting with Byzantine fault tolerance.
-* **Flight Computer:** Dual/Triple Rockchip RK3588S (32-TOPS NPU) paired with STM32H7B3 co-processors.
+* **Flight Computer:** Dual/Triple Rockchip RK3588S (6-TOPS NPU) paired with STM32H7B3 co-processors.
 
 ### 3.2 AI Flight Optimizer (Software)
 * **Wind Predictor:** Holt-Winters double exponential smoothing model running at 10 Hz.
