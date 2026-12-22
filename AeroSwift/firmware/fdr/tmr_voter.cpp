@@ -120,10 +120,12 @@ bool TmrVoter::commands_agree(
     const FlightCommand& b
 ) const {
     // Check position setpoint agreement
-    float pos_diff = std::sqrt(
-        std::pow(a.target_lat - b.target_lat, 2) +
-        std::pow(a.target_lon - b.target_lon, 2)
-    ) * 111320.0f; // Approximate meters per degree
+    constexpr double METERS_PER_DEG = 111320.0;  // Latitude; approximate
+    constexpr double RAD_PER_DEG = 3.14159265358979323846 / 180.0;
+    const double mean_lat_rad = 0.5 * (a.target_lat + b.target_lat) * RAD_PER_DEG;
+    const double north_m = (a.target_lat - b.target_lat) * METERS_PER_DEG;
+    const double east_m  = (a.target_lon - b.target_lon) * METERS_PER_DEG * std::cos(mean_lat_rad);
+    const double pos_diff = std::hypot(north_m, east_m);
 
     if (pos_diff > POSITION_TOLERANCE_M) return false;
 
