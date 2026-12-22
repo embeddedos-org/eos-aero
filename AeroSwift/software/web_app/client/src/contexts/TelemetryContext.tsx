@@ -61,6 +61,14 @@ function isAt(v: VehicleState, place: { lat: number; lng: number }) {
   return Math.sqrt(dLat * dLat + dLng * dLng) <= ARRIVAL_RADIUS_DEG;
 }
 
+// Heading in degrees (0 = north, 90 = east) for a small lat/lng step. A degree
+// of longitude is shorter than one of latitude by the cosine of the latitude.
+export function headingTo(dLat: number, dLng: number, lat: number) {
+  const east = dLng * Math.cos((lat * Math.PI) / 180);
+  const deg = (Math.atan2(east, dLat) * 180) / Math.PI;
+  return deg < 0 ? deg + 360 : deg;
+}
+
 // One 1 s tick of the takeoff, transition and landing phases, shared by
 // both vehicles (CRUISE differs per model and is handled by the caller).
 // Mutates the copy it is given.
@@ -190,8 +198,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             if (dist > ARRIVAL_RADIUS_DEG) {
               as1.lat += (dLat / dist) * 0.0002;
               as1.lng += (dLng / dist) * 0.0002;
-              as1.heading = (Math.atan2(dLng, dLat) * 180) / Math.PI;
-              if (as1.heading < 0) as1.heading += 360;
+              as1.heading = headingTo(dLat, dLng, as1.lat);
             } else {
               as1.phase = "TRANSITION_DOWN";
               addLog("AS-1/2: Destination waypoint reached. Initiating TRANSITION_DOWN.");
@@ -216,8 +223,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
           if (dist > ARRIVAL_RADIUS_DEG) {
             as10.lat += (dLat / dist) * 0.0003;
             as10.lng += (dLng / dist) * 0.0003;
-            as10.heading = (Math.atan2(dLng, dLat) * 180) / Math.PI;
-            if (as10.heading < 0) as10.heading += 360;
+            as10.heading = headingTo(dLat, dLng, as10.lat);
           } else {
             // Swap targets to loop back and forth
             const tempLat = as10.target_lat;
