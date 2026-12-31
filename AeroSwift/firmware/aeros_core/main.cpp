@@ -145,6 +145,10 @@ int main() {
                     phase = FlightPhase::CRUISE;
                 }
                 break;
+            case FlightPhase::TRANSITION_DOWN:
+                cmds = guidance.compute_transition(nav_state, /*to_cruise=*/false);
+                if (guidance.transition_complete()) phase = FlightPhase::VTOL_LAND;
+                break;
             case FlightPhase::VTOL_LAND:
                 cmds = guidance.compute_vtol_land(nav_state, lidar_data);
                 if (guidance.landed()) phase = FlightPhase::SHUTDOWN;
