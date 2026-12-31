@@ -179,7 +179,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         if (as1.phase !== "SHUTDOWN" && as1.phase !== "PREFLIGHT") {
           // Dynamic simulation based on phase
           if (as1.phase === "CRUISE") {
-            as1.airspeed = 180 + Math.sin(Date.now() / 5000) * 2;
+            as1.airspeed = 178 + Math.sin(Date.now() / 5000) * 2;
             as1.motor_power = 18000; // 18 kW cruise
             as1.solar_power = 2800 + Math.cos(Date.now() / 10000) * 200;
             as1.battery_soc -= 0.005;
@@ -205,7 +205,7 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         // other flight phases (e.g. after EMERGENCY_LAND) step as for AS-1/2
         const as10 = { ...updated["AS-10"] };
         if (as10.phase === "CRUISE") {
-          as10.airspeed = 240 + Math.sin(Date.now() / 4000) * 3;
+          as10.airspeed = 237 + Math.sin(Date.now() / 4000) * 3;
           as10.motor_power = 48000;
           as10.solar_power = 12600 + Math.cos(Date.now() / 8000) * 400;
           as10.battery_soc -= 0.003;
