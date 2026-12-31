@@ -203,7 +203,13 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+// Editor and preview tooling: only for the dev server, never in a build
+const devOnly: Plugin[] = [jsxLocPlugin(), vitePluginManusRuntime()].map((plugin) => ({
+  ...plugin,
+  apply: "serve" as const,
+}));
+
+const plugins = [react(), tailwindcss(), ...devOnly, vitePluginManusDebugCollector(), vitePluginStorageProxy()];
 
 export default defineConfig({
   plugins,
