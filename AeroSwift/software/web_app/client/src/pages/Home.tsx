@@ -391,7 +391,7 @@ export default function Home() {
                 REAL-TIME AEROOS LOGS
               </CardTitle>
             </CardHeader>
-            <CardContent className="flex-1 overflow-y-auto font-mono text-[10px] text-muted-foreground p-4 bg-black/30 rounded-b-lg flex flex-col gap-2.5 h-[200px] xl:h-auto">
+            <CardContent role="log" aria-label="AeroOS log" className="flex-1 overflow-y-auto font-mono text-[10px] text-muted-foreground p-4 bg-black/30 rounded-b-lg flex flex-col gap-2.5 h-[200px] xl:h-auto">
               {logMessages.map((log, index) => (
                 <div key={index} className="border-l-2 border-primary/20 pl-2 py-0.5 hover:bg-white/5 transition-colors">
                   {log}
