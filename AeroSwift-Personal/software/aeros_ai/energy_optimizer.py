@@ -156,6 +156,7 @@ class EnergyOptimizer:
     WINGSPAN_M         = 8.2           # README "Wingspan"
     WING_AREA_M2       = 12.0          # README "Solar Wing Area"
     ASPECT_RATIO       = WINGSPAN_M ** 2 / WING_AREA_M2  # wingspan^2 / wing area
+    NUM_VTOL_MOTORS    = 8             # README "VTOL Lift Motors"
     OSWALD_EFFICIENCY  = 0.85
     CD0                = 0.025         # Zero-lift drag coefficient
     RHO_SEA_LEVEL      = 1.225         # kg/m³
@@ -205,7 +206,7 @@ class EnergyOptimizer:
         optimal_alt = 1500.0 if energy.battery_soc_pct > 30 else 800.0
 
         # Compute VTOL RPM targets (all zero during cruise)
-        vtol_rpms = [0] * 8
+        vtol_rpms = [0] * self.NUM_VTOL_MOTORS
 
         # Compute cruise RPM target based on desired speed
         # Simplified: RPM scales linearly with desired airspeed
