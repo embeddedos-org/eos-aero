@@ -153,8 +153,9 @@ class EnergyOptimizer:
 
     # Airframe constants for AeroSwift-Transit (README "Key Specifications")
     MTOW_KG            = 4200.0
-    WING_AREA_M2       = 48.0
-    ASPECT_RATIO       = 18.5 ** 2 / 48.0    # wingspan^2 / wing area
+    WINGSPAN_M         = 18.5          # README "Wingspan"
+    WING_AREA_M2       = 48.0          # README "Solar Wing Area"
+    ASPECT_RATIO       = WINGSPAN_M ** 2 / WING_AREA_M2  # wingspan^2 / wing area
     NUM_VTOL_MOTORS    = 12
     OSWALD_EFFICIENCY  = 0.85
     CD0                = 0.025         # Zero-lift drag coefficient
