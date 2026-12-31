@@ -19,7 +19,9 @@ async function startServer() {
   app.use(express.static(staticPath));
 
   // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
+  app.get("*", (req, res, next) => {
+    // A path with an extension is a missing file, not a client-side route
+    if (path.extname(req.path)) return next();
     res.sendFile(path.join(staticPath, "index.html"));
   });
 
