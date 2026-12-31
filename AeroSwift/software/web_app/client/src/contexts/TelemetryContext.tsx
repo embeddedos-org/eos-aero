@@ -113,7 +113,7 @@ function stepVerticalPhases(v: VehicleState, addLog: (msg: string) => void) {
 
 export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [selectedModel, setSelectedModel] = useState<VehicleModel>("AS-1/2");
-  const [logMessages, setLogMessages] = useState<string[]>(["[SYSTEM] AeroOS API Gateway connected.", "[SYSTEM] Authenticated as AmericanGroupLLC Owner."]);
+  const [logMessages, setLogMessages] = useState<string[]>(["[SYSTEM] Simulated telemetry started. No vehicle or API gateway is connected."]);
 
   const [vehicles, setVehicles] = useState<Record<VehicleModel, VehicleState>>({
     "AS-1/2": {
