@@ -17,7 +17,7 @@
 
 **AeroSwift-Personal (AS-1/2)** is a 1-to-2 passenger personal air vehicle (PAV) designed for middle-class household ownership. It combines the vertical takeoff and landing (VTOL) capability of a multirotor with the aerodynamic efficiency of a fixed-wing glider, achieving up to **10× the energy efficiency** of a conventional quadcopter at equivalent payload.
 
-The vehicle is powered by a hybrid energy system: a **90 kWh semi-solid-state lithium-metal battery** pack supplemented by **12 m² of flexible perovskite-on-silicon solar film** laminated directly onto the wing skin. An onboard **AeroOS AI Flight Optimizer** running on a 32-TOPS edge NPU continuously manages thrust allocation, dynamic gliding, and thermal updraft harvesting.
+The vehicle is powered by a hybrid energy system: a **90 kWh semi-solid-state lithium-metal battery** pack supplemented by **12 m² of flexible perovskite-on-silicon solar film** laminated directly onto the wing skin. An onboard **AeroOS AI Flight Optimizer** running on a 6-TOPS edge NPU continuously manages thrust allocation, dynamic gliding, and thermal updraft harvesting.
 
 ![System Architecture](assets/system_architecture.png)
 
@@ -87,7 +87,7 @@ AeroSwift-Personal/
 ## Technology Stack
 
 ### Hardware
-* **Flight Computer SoC:** Rockchip RK3588S (6× ARM Cortex-A76/A55, 32-TOPS NPU)
+* **Flight Computer SoC:** Rockchip RK3588S (4× Cortex-A76 + 4× Cortex-A55, 6-TOPS NPU)
 * **Co-Processor:** STM32H7B3 (ARM Cortex-M7 @ 280 MHz) for hard real-time motor control
 * **VTOL Motors:** 8× Custom 35 kW Outrunner BLDC with Permanent-Magnet MagLev Bearings
 * **Cruise Motors:** 2× 40 kW Carbon-Fiber Composite Push-Pull Propellers
