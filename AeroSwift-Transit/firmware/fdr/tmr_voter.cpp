@@ -130,7 +130,7 @@ bool TmrVoter::commands_agree(
     // Check attitude setpoint agreement
     if (std::abs(a.target_roll_deg  - b.target_roll_deg)  > ATTITUDE_TOLERANCE_DEG) return false;
     if (std::abs(a.target_pitch_deg - b.target_pitch_deg) > ATTITUDE_TOLERANCE_DEG) return false;
-    if (std::abs(a.target_yaw_deg   - b.target_yaw_deg)   > ATTITUDE_TOLERANCE_DEG) return false;
+    if (std::abs(std::remainder(a.target_yaw_deg - b.target_yaw_deg, 360.0f)) > ATTITUDE_TOLERANCE_DEG) return false;
 
     // Check thrust command agreement
     for (size_t i = 0; i < a.motor_thrust_pct.size(); ++i) {
