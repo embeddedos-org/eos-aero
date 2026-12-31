@@ -267,7 +267,12 @@ export const TelemetryProvider: React.FC<{ children: React.ReactNode }> = ({ chi
             vehicle.phase = "PREFLIGHT";
             addLog(`${selectedModel}: System ARMED. Running pre-flight diagnostic check...`);
             setTimeout(() => {
-              addLog(`${selectedModel}: Pre-flight check OK. Ready for takeoff.`);
+              setVehicles((current) => {
+                if (current[selectedModel].phase === "PREFLIGHT") {
+                  addLog(`${selectedModel}: Pre-flight check OK. Ready for takeoff.`);
+                }
+                return current;
+              });
             }, 1500);
           }
           break;
