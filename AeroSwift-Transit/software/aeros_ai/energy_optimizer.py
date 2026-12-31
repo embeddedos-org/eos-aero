@@ -212,6 +212,9 @@ class EnergyOptimizer:
         # maximum cruise RPM at the AS-10's max cruise speed
         cruise_rpm = int(np.interp(best_speed, [20.0, self.MAX_CRUISE_SPEED_MS], [800, 2800]))
 
+        if thermal_available:
+            cruise_rpm = 0  # glide_mode means motors off
+
         # Enable regen if descending
         regen = vertical_speed_ms < -0.5
 
