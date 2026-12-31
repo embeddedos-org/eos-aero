@@ -85,6 +85,9 @@ class WindPredictor:
 
     def update(self, wind_speed_ms: float) -> float:
         """Update the model with a new wind speed observation and return forecast."""
+        if not np.isfinite(wind_speed_ms):
+            return self.forecast_ms  # one bad sample must not poison the state
+
         self._history.append(wind_speed_ms)
 
         if self._level is None:
