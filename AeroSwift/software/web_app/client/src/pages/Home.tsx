@@ -83,8 +83,10 @@ export default function Home() {
           </div>
 
           {/* Model Selector */}
-          <div className="flex gap-1 bg-secondary p-1 rounded-lg border border-border">
+          <div role="group" aria-label="Vehicle" className="flex gap-1 bg-secondary p-1 rounded-lg border border-border">
             <button
+              type="button"
+              aria-pressed={selectedModel === "AS-1/2"}
               onClick={() => setSelectedModel("AS-1/2")}
               className={`px-4 py-1.5 rounded-md text-xs font-mono transition-all-180 ${
                 selectedModel === "AS-1/2"
@@ -95,6 +97,8 @@ export default function Home() {
               AS-1/2 PERSONAL
             </button>
             <button
+              type="button"
+              aria-pressed={selectedModel === "AS-10"}
               onClick={() => setSelectedModel("AS-10")}
               className={`px-4 py-1.5 rounded-md text-xs font-mono transition-all-180 ${
                 selectedModel === "AS-10"
