@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import { useTelemetry, FlightPhase } from "@/contexts/TelemetryContext";
 import { AeroMap } from "@/components/AeroMap";
 import {
@@ -37,10 +37,7 @@ export default function Home() {
     logMessages
   } = useTelemetry();
 
-  const [climateTemp, setCabinTemp] = useState(21);
-
   const handleClimateChange = (temp: number) => {
-    setCabinTemp(temp);
     sendControlCommand("CLIMATE", { temp });
   };
 
@@ -258,7 +255,7 @@ export default function Home() {
                   <Button
                     size="icon"
                     variant="outline"
-                    onClick={() => handleClimateChange(climateTemp - 1)}
+                    onClick={() => handleClimateChange(activeVehicle.cabin_temp - 1)}
                     className="w-8 h-8 rounded-full"
                   >
                     <ArrowDown className="w-4 h-4" />
@@ -266,7 +263,7 @@ export default function Home() {
                   <Button
                     size="icon"
                     variant="outline"
-                    onClick={() => handleClimateChange(climateTemp + 1)}
+                    onClick={() => handleClimateChange(activeVehicle.cabin_temp + 1)}
                     className="w-8 h-8 rounded-full"
                   >
                     <ArrowUp className="w-4 h-4" />
