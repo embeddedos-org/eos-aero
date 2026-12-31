@@ -32,26 +32,24 @@ AeroSwift/
 │   ├── personal/             # AeroSwift-Personal specs & configs
 │   └── transit/              # AeroSwift-Transit specs & configs
 ├── hardware/
-│   ├── pcb/                  # KiCad ECAD design files
-│   │   ├── flight_computer/  # 8-layer & 12-layer TMR flight computers
-│   │   ├── ems_board/        # High-voltage Energy Management System
-│   │   └── motor_driver/     # MagLev BLDC motor controllers
-│   ├── cad/                  # Mechanical CAD (STEP/STL placeholders)
-│   ├── bom/                  # Master Bills of Materials (Personal & Transit)
-│   └── antenna/              # RF antenna designs (GPS, LTE, V2X, ADS-B)
+│   ├── pcb/flight_computer/  # Stack-up notes (8-layer & 12-layer); no KiCad files yet
+│   └── bom/                  # Bills of Materials (Personal & Transit)
 ├── firmware/
-│   ├── aeros_core/           # AeroOS C++20 real-time flight control kernel
-│   └── fdr/                  # Triple Modular Redundancy (TMR) voter
+│   ├── aeros_core/           # Flight-control loop sketch (does not compile)
+│   └── fdr/                  # Triple Modular Redundancy (TMR) voter sketch
 ├── software/
-│   ├── aeros_ai/             # Python: AI flight optimizer & thermal glide engine
-│   ├── web_app/              # React: Tesla-style fleet & personal web control dashboard
-│   └── mobile_app/           # React Native: iOS & Android owner companion app
+│   ├── web_app/              # React dashboard with simulated telemetry
+│   └── mobile_app/           # React Native App.tsx (source file only)
 ├── docs/
-│   ├── specs/                # Unified specifications & design guidelines
-│   ├── regulatory/           # FAA Part 21.17(b) & Part 135 roadmaps
-│   └── academic/             # IEEE TechRxiv & T-IV white paper drafts
-└── assets/                   # 3D concept renders & architecture diagrams
+│   ├── specs/                # App design specification
+│   └── academic/             # White paper drafts
+└── assets/                   # Concept renders & architecture diagrams
 ```
+
+The Python energy optimizers are in the per-variant trees:
+`AeroSwift-Personal/software/aeros_ai/` and
+`AeroSwift-Transit/software/aeros_ai/`. CAD, antenna, EMS and motor-driver
+designs are planned and not in the repository.
 
 ---
 
