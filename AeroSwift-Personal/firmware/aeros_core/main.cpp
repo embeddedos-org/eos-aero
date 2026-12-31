@@ -123,7 +123,7 @@ int main() {
         }
 
         // 4. Run guidance controller based on current flight phase
-        MotorCommands cmds;
+        MotorCommands cmds{};  // zero unless the phase sets a command
         switch (phase) {
             case FlightPhase::VTOL_TAKEOFF:
                 cmds = guidance.compute_vtol_hover(nav_state, lidar_data);
