@@ -176,7 +176,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     onClick={() => sendControlCommand("UNLOCK")}
-                    className="w-full border-primary/30 hover:border-primary/60 text-xs font-mono flex gap-2 items-center justify-center"
+                    className="w-full px-1 has-[>svg]:px-1 gap-1 border-primary/30 hover:border-primary/60 text-xs font-mono flex items-center justify-center"
                   >
                     <Unlock className="w-4 h-4" /> UNLOCK CABIN
                   </Button>
@@ -184,7 +184,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     onClick={() => sendControlCommand("LOCK")}
-                    className="w-full border-destructive/30 hover:border-destructive/60 text-xs font-mono flex gap-2 items-center justify-center text-destructive"
+                    className="w-full px-1 has-[>svg]:px-1 gap-1 border-destructive/30 hover:border-destructive/60 text-xs font-mono flex items-center justify-center text-destructive"
                   >
                     <Lock className="w-4 h-4" /> LOCK CABIN
                   </Button>
@@ -194,7 +194,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     onClick={() => sendControlCommand("DISARM")}
-                    className="w-full border-red-500/30 hover:border-red-500/60 text-xs font-mono flex gap-2 items-center justify-center text-red-400"
+                    className="w-full px-1 has-[>svg]:px-1 gap-1 border-red-500/30 hover:border-red-500/60 text-xs font-mono flex items-center justify-center text-red-400"
                   >
                     <Power className="w-4 h-4" /> DISARM PROP
                   </Button>
@@ -202,7 +202,7 @@ export default function Home() {
                   <Button
                     variant="outline"
                     onClick={() => sendControlCommand("ARM")}
-                    className="w-full border-emerald-500/30 hover:border-emerald-500/60 text-xs font-mono flex gap-2 items-center justify-center text-emerald-400"
+                    className="w-full px-1 has-[>svg]:px-1 gap-1 border-emerald-500/30 hover:border-emerald-500/60 text-xs font-mono flex items-center justify-center text-emerald-400"
                   >
                     <Power className="w-4 h-4" /> ARM PROPULSION
                   </Button>
