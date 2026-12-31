@@ -45,8 +45,8 @@ The AS-T-FC-001 board hosts three independent flight control computers (FCC-A, F
 
 ```
 FCC-A (L1/L2/L3/L4)  ──┐
-FCC-B (L5/L6/L7/L8)  ──┤──> TMR Voter (L12) ──> Motor CAN Bus
-FCC-C (L9/L10/L11)   ──┘
+FCC-B (L5/L6/L7)     ──┤──> TMR Voter (L12) ──> Motor CAN Bus
+FCC-C (L8/L9/L10)    ──┘
 ```
 
 ---
