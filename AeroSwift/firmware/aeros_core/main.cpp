@@ -158,6 +158,8 @@ int main() {
 
         // 6. Publish telemetry at 50 Hz
         ros_node.publish_telemetry(nav_state, ems.get_status(), phase);
+
+        if (phase == FlightPhase::SHUTDOWN) running.store(false);
     }
 
     return 0;
