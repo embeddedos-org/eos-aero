@@ -9,7 +9,7 @@
 
 ---
 
-![AeroSwift Personal Concept Render](assets/concept_render.png)
+![AeroSwift Personal Concept Render](../../assets/personal_concept.png)
 
 ---
 
@@ -19,7 +19,7 @@
 
 The vehicle is powered by a hybrid energy system: a **90 kWh semi-solid-state lithium-metal battery** pack supplemented by **12 m² of flexible perovskite-on-silicon solar film** laminated directly onto the wing skin. An onboard **AeroOS AI Flight Optimizer** running on a 32-TOPS edge NPU continuously manages thrust allocation, dynamic gliding, and thermal updraft harvesting.
 
-![System Architecture](assets/system_architecture.png)
+![System Architecture](../../assets/system_architecture.png)
 
 ---
 
@@ -159,7 +159,7 @@ The AeroSwift-Personal employs a four-source energy architecture managed by the 
 
 ## Contributing
 
-This is a proprietary American Group LLC product. Internal contributors should follow the [contributing guidelines](../../../README.md#contributing) in the root README. External academic collaborations are welcome — see [docs/academic/](docs/academic/) for white paper drafts.
+This is a proprietary American Group LLC product. Internal contributors should follow the [contributing guidelines](../../../README.md#contributing) in the root README. External academic collaborations are welcome — see [docs/academic/](../../docs/academic/) for white paper drafts.
 
 ---
 

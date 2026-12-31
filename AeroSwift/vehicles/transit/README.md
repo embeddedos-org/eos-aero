@@ -9,7 +9,7 @@
 
 ---
 
-![AeroSwift Transit Concept Render](assets/concept_render.png)
+![AeroSwift Transit Concept Render](../../assets/transit_concept.png)
 
 ---
 
@@ -19,7 +19,7 @@
 
 The AS-10 uses a **480 kWh pure solid-state silicon-anode battery** pack, **48 m² of perovskite solar film** across its high-aspect-ratio wings, and **12× 90 kW MagLev BLDC lift motors** arranged in a distributed boom configuration. The **AeroOS AI Flight Optimizer** manages the full energy lifecycle, from vertiport-to-vertiport route planning to real-time thermal harvesting and regenerative descent.
 
-![System Architecture](assets/system_architecture.png)
+![System Architecture](../../assets/system_architecture.png)
 
 ---
 
