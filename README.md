@@ -150,8 +150,8 @@ demonstrated or approved.
 - Contributor and AI-agent working rules are in [CLAUDE.md](CLAUDE.md),
   [AGENTS.md](AGENTS.md), [TESTING.md](TESTING.md) and [VERIFY.md](VERIFY.md).
 - There is no `CONTRIBUTING.md` or `SECURITY.md` at the repository root.
-  Do not report suspected vulnerabilities in public issues; see
-  [docs/wiki/Security.md](docs/wiki/Security.md).
+  Do not report suspected vulnerabilities in public issues; follow the
+  [organisation security policy](https://github.com/embeddedos-org/.github/blob/master/SECURITY.md).
 
 ## License
 

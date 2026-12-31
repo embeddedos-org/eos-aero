@@ -2,9 +2,7 @@
 
 ## Reporting vulnerabilities
 
-No root `SECURITY` file was found on `master` at the inspected commit. Do not disclose a suspected vulnerability in a public issue. Use GitHub's private security advisory workflow when available, or contact the maintainers through a private channel exposed by the organization.
-
-The absence recorded here is a source-tree observation, not a promise about support or response timelines.
+Do not disclose a suspected vulnerability in a public issue. This repository has no `SECURITY` file of its own, so the [EmbeddedOS security policy](https://github.com/embeddedos-org/.github/blob/master/SECURITY.md) applies. It gives the private reporting address, what to include and the response times.
 
 ## Evidence
 
