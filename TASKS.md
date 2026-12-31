@@ -55,7 +55,16 @@ Verification
 
 ## Verification commands for this repository
 
-No verification command was detected at the repository root. Establish the build and test commands before reporting any check as `PASS`; until then every check is `UNKNOWN`.
+There is no build manifest at the repository root. Run these where shown; CI
+runs the same checks.
+
+| Part | Directory | Commands |
+|------|-----------|----------|
+| Web dashboard | `AeroSwift/software/web_app` | `pnpm install --frozen-lockfile`, `pnpm check`, `pnpm test`, `pnpm build` |
+| Energy optimizers | repository root | `pytest AeroSwift-Personal/software/aeros_ai AeroSwift-Transit/software/aeros_ai` (needs `numpy` and `pytest`) |
+
+The firmware sketches, the mobile app and the hardware files have no build or
+test command. Report checks on them as `UNKNOWN` or `NOT RUN`.
 
 ## Rules
 
