@@ -12,6 +12,9 @@ export const AeroMap: React.FC = () => {
     if (!ctx) return;
 
     let animationId: number;
+    // Map size in CSS pixels; the canvas itself is larger on HiDPI displays.
+    let width = 800;
+    let height = 500;
 
     // San Francisco downtown & SFO bounds mapping
     const bounds = {
@@ -22,30 +25,30 @@ export const AeroMap: React.FC = () => {
     };
 
     const toCanvasCoords = (lat: number, lng: number) => {
-      const x = ((lng - bounds.minLng) / (bounds.maxLng - bounds.minLng)) * canvas.width;
-      const y = (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * canvas.height;
+      const x = ((lng - bounds.minLng) / (bounds.maxLng - bounds.minLng)) * width;
+      const y = (1 - (lat - bounds.minLat) / (bounds.maxLat - bounds.minLat)) * height;
       return { x, y };
     };
 
     const drawMap = () => {
       // Clear with deep navy gradient
       ctx.fillStyle = "#0B0F19";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, width, height);
 
       // Draw futuristic grid lines
       ctx.strokeStyle = "rgba(0, 242, 254, 0.05)";
       ctx.lineWidth = 1;
       const gridSize = 40;
-      for (let x = 0; x < canvas.width; x += gridSize) {
+      for (let x = 0; x < width; x += gridSize) {
         ctx.beginPath();
         ctx.moveTo(x, 0);
-        ctx.lineTo(x, canvas.height);
+        ctx.lineTo(x, height);
         ctx.stroke();
       }
-      for (let y = 0; y < canvas.height; y += gridSize) {
+      for (let y = 0; y < height; y += gridSize) {
         ctx.beginPath();
         ctx.moveTo(0, y);
-        ctx.lineTo(canvas.width, y);
+        ctx.lineTo(width, y);
         ctx.stroke();
       }
 
@@ -146,8 +149,12 @@ export const AeroMap: React.FC = () => {
 
     // Set canvas dimensions
     const resizeCanvas = () => {
-      canvas.width = canvas.parentElement?.clientWidth || 800;
-      canvas.height = canvas.parentElement?.clientHeight || 500;
+      width = canvas.parentElement?.clientWidth || 800;
+      height = canvas.parentElement?.clientHeight || 500;
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
 
     resizeCanvas();
