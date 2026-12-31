@@ -65,7 +65,18 @@ TmrResult TmrVoter::vote(
         };
     }
 
-    if (agreement_count >= 1) {
+    if (agreement_count == 2) {
+        // Agreement is within a tolerance, so A~B and B~C do not imply A~C.
+        // There is no outlier; use the FCC that agrees with both others.
+        fault_count_ = 0;
+        return TmrResult{
+            .command      = !bc_agree ? cmd_a : (!ac_agree ? cmd_b : cmd_c),
+            .status       = TmrStatus::NOMINAL,
+            .faulty_fcc   = std::nullopt
+        };
+    }
+
+    if (agreement_count == 1) {
         // 2-of-3 agreement — identify and isolate the dissenting FCC
         uint8_t faulty = 255;
         FlightCommand majority_cmd;
