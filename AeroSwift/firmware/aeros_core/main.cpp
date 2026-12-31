@@ -117,7 +117,7 @@ int main() {
 
         // 3. Run fault detection
         auto faults = fdr.check(imu_data, gps_data, motors.get_status(), ems.get_status());
-        if (faults.critical) {
+        if (faults.critical && phase != FlightPhase::EMERGENCY) {
             phase = FlightPhase::EMERGENCY;
             safety.deploy_emergency_parachute();
         }
