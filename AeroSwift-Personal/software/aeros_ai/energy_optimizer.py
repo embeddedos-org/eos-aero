@@ -81,12 +81,9 @@ class WindPredictor:
         self.beta  = beta   # Trend smoothing factor
         self._level: Optional[float] = None
         self._trend: Optional[float] = None
-        self._history: list[float] = []
 
     def update(self, wind_speed_ms: float) -> float:
         """Update the model with a new wind speed observation and return forecast."""
-        self._history.append(wind_speed_ms)
-
         if self._level is None:
             self._level = wind_speed_ms
             self._trend = 0.0
