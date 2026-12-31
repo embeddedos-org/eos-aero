@@ -258,6 +258,7 @@ export default function Home() {
                   <Button
                     size="icon"
                     variant="outline"
+                    aria-label="Decrease cabin temperature"
                     onClick={() => handleClimateChange(climateTemp - 1)}
                     className="w-8 h-8 rounded-full"
                   >
@@ -266,6 +267,7 @@ export default function Home() {
                   <Button
                     size="icon"
                     variant="outline"
+                    aria-label="Increase cabin temperature"
                     onClick={() => handleClimateChange(climateTemp + 1)}
                     className="w-8 h-8 rounded-full"
                   >
