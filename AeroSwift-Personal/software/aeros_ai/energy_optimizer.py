@@ -209,7 +209,7 @@ class EnergyOptimizer:
 
         # Compute cruise RPM target based on desired speed
         # Simplified: RPM scales linearly with desired airspeed
-        cruise_rpm = int(np.interp(best_speed, [20.0, 55.0], [800, 2800]))
+        cruise_rpm = int(np.interp(best_speed, [20.0, self.MAX_CRUISE_SPEED_MS], [800, 2800]))
 
         # Enable regen if descending
         regen = vertical_speed_ms < -0.5
