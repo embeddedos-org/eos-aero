@@ -180,9 +180,9 @@ export default function App() {
         </View>
 
         {/* Summon / Auto-Fly Button */}
-        <TouchableOpacity style={styles.summonBtn}>
+        <TouchableOpacity style={[styles.summonBtn, { opacity: 0.5 }]} disabled>
           <Shield color="#00F2FE" size={20} />
-          <Text style={styles.summonText}>ACTIVATE AUTOPILOT SUMMON</Text>
+          <Text style={styles.summonText}>AUTOPILOT SUMMON (NOT AVAILABLE)</Text>
         </TouchableOpacity>
       </ScrollView>
     </SafeAreaView>
