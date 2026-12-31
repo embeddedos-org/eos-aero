@@ -106,13 +106,13 @@ export default function App() {
 
           <View style={styles.statCard}>
             <Compass color="#4FACFE" size={20} />
-            <Text style={styles.statVal}>{isArmed ? '180 km/h' : '0 km/h'}</Text>
+            <Text style={styles.statVal}>0 km/h</Text>
             <Text style={styles.statLabel}>AIRSPEED</Text>
           </View>
 
           <View style={styles.statCard}>
             <Navigation color="#A855F7" size={20} />
-            <Text style={styles.statVal}>{isArmed ? '1,200 m' : '0 m'}</Text>
+            <Text style={styles.statVal}>0 m</Text>
             <Text style={styles.statLabel}>ALTITUDE</Text>
           </View>
         </View>
