@@ -18,9 +18,8 @@ from __future__ import annotations
 
 import numpy as np
 import time
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Optional
-from enum import Enum, auto
 
 
 # ─── Data Structures ─────────────────────────────────────────────────────────
@@ -59,13 +58,6 @@ class OptimizationCommand:
     glide_mode: bool                # Engage thermal glide (motors off)
     recommended_altitude_m: float   # Recommended altitude for energy efficiency
     recommended_speed_ms: float     # Recommended airspeed for L/D max
-
-
-class FlightMode(Enum):
-    VTOL_HOVER  = auto()
-    CRUISE      = auto()
-    THERMAL_GLIDE = auto()
-    DESCENT     = auto()
 
 
 # ─── Holt-Winters Wind Prediction ────────────────────────────────────────────
@@ -164,7 +156,6 @@ class EnergyOptimizer:
     def __init__(self):
         self.wind_predictor  = WindPredictor()
         self.thermal_detector = ThermalDetector()
-        self._mode = FlightMode.CRUISE
 
     def compute_best_range_speed(self, altitude_m: float) -> float:
         """
