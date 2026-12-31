@@ -71,7 +71,7 @@ export default function App() {
           <Text style={styles.brand}>A E R O S W I F T</Text>
           <Text style={styles.model}>Aegis One (AS-1/2)</Text>
         </View>
-        <TouchableOpacity style={styles.iconButton}>
+        <TouchableOpacity style={styles.iconButton} accessibilityRole="button" accessibilityLabel="Settings">
           <Settings color="#FFFFFF" size={20} />
         </TouchableOpacity>
       </View>
@@ -123,6 +123,9 @@ export default function App() {
           <TouchableOpacity
             style={styles.controlRow}
             onPress={() => setIsLocked(!isLocked)}
+            accessibilityRole="switch"
+            accessibilityLabel="Cabin door lock"
+            accessibilityState={{ checked: isLocked }}
           >
             <View style={styles.controlLeft}>
               {isLocked ? <Lock color="#EF4444" size={22} /> : <Unlock color="#10B981" size={22} />}
@@ -137,6 +140,9 @@ export default function App() {
           <TouchableOpacity
             style={styles.controlRow}
             onPress={handleArmToggle}
+            accessibilityRole="switch"
+            accessibilityLabel="Propulsion armed"
+            accessibilityState={{ checked: isArmed }}
           >
             <View style={styles.controlLeft}>
               <Power color={isArmed ? '#10B981' : '#6B7280'} size={22} />
@@ -151,6 +157,9 @@ export default function App() {
           <TouchableOpacity
             style={styles.controlRow}
             onPress={() => setSentryActive(!sentryActive)}
+            accessibilityRole="switch"
+            accessibilityLabel="Sentry security mode"
+            accessibilityState={{ checked: sentryActive }}
           >
             <View style={styles.controlLeft}>
               <Eye color={sentryActive ? '#00F2FE' : '#6B7280'} size={22} />
@@ -168,11 +177,11 @@ export default function App() {
               <Text style={styles.controlTitle}>Cabin Climate</Text>
             </View>
             <View style={styles.tempControls}>
-              <TouchableOpacity onPress={() => setCabinTemp(t => t - 0.5)} style={styles.tempBtn}>
+              <TouchableOpacity onPress={() => setCabinTemp(t => t - 0.5)} style={styles.tempBtn} accessibilityRole="button" accessibilityLabel="Decrease cabin temperature">
                 <Text style={styles.tempBtnText}>-</Text>
               </TouchableOpacity>
               <Text style={styles.tempText}>{cabinTemp.toFixed(1)}°C</Text>
-              <TouchableOpacity onPress={() => setCabinTemp(t => t + 0.5)} style={styles.tempBtn}>
+              <TouchableOpacity onPress={() => setCabinTemp(t => t + 0.5)} style={styles.tempBtn} accessibilityRole="button" accessibilityLabel="Increase cabin temperature">
                 <Text style={styles.tempBtnText}>+</Text>
               </TouchableOpacity>
             </View>
