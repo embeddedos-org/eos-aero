@@ -86,6 +86,16 @@
   box-shadow: 0 0 15px oklch(0.55 0.22 25 / 30%);
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* Custom transitions */
 .transition-all-180 {
   transition: all 180ms cubic-bezier(0.23, 1, 0.32, 1);
