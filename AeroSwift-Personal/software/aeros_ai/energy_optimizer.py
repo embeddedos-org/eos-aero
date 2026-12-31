@@ -5,13 +5,16 @@ AeroSwift-Personal (AS-1/2)
 Copyright (c) 2026 American Group LLC. All Rights Reserved.
 Patents Pending.
 
-This module implements the AI-assisted energy optimization engine for the
-AeroSwift-Personal. It runs on the Rockchip RK3588S NPU at 10 Hz and is
-responsible for:
-  1. Wind map prediction and thermal updraft detection
-  2. Dynamic motor RPM scheduling to minimize energy consumption
-  3. Solar harvest forecasting based on sun angle and cloud cover
-  4. Route optimization for maximum range on remaining battery
+A small, self-contained energy model for the AeroSwift-Personal concept. It
+provides:
+  1. A one-step wind speed forecast and a thermal updraft detector
+  2. A best-range cruise speed, capped at the maximum cruise speed
+  3. A cruise RPM target that is linear in that speed
+
+It is plain NumPy with simplified physics and is not connected to flight
+software. The design target is a 10 Hz loop on the RK3588S; it has not been
+run there. Wind maps, solar forecasting and route optimization are not
+implemented, and the wind forecast does not affect the recommended speed.
 """
 
 from __future__ import annotations
@@ -147,8 +150,7 @@ class ThermalDetector:
 
 class EnergyOptimizer:
     """
-    AeroOS AI Energy Optimizer.
-    Runs at 10 Hz on the RK3588S NPU.
+    AeroOS AI Energy Optimizer. Designed to be called at 10 Hz.
     """
 
     # Aerodynamic constants for AeroSwift-Personal
