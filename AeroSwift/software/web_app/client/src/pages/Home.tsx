@@ -127,8 +127,8 @@ export default function Home() {
           <Card className="glass-panel overflow-hidden border-border/50">
             <div className="relative aspect-video w-full bg-black/40 flex items-center justify-center">
               <img
-                src="https://d2xsxph8kpxj0f.cloudfront.net/310519663397835904/iUGsM9jiQeWwfgF6pBu2iF/aeroswift_hero-3g92oijFbxcRD4FAKnKqeo.webp"
-                alt="AeroSwift Drone"
+                src={activeVehicle.model === "AS-10" ? "/vehicles/transit.webp" : "/vehicles/personal.webp"}
+                alt={`Concept render of ${activeVehicle.name}`}
                 className="object-cover w-full h-full opacity-80"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent" />
