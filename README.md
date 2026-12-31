@@ -74,7 +74,7 @@ port 3000 unless `PORT` is set).
 ### Energy optimizer tests
 
 ```bash
-pip install numpy pytest
+pip install -r requirements-dev.txt
 pytest AeroSwift-Personal/software/aeros_ai AeroSwift-Transit/software/aeros_ai
 ```
 

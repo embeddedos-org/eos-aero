@@ -1,0 +1,3 @@
+# Needed to run the aeros_ai energy optimizers and their tests
+numpy>=1.26,<3
+pytest>=7.4,<10
