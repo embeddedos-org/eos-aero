@@ -96,8 +96,9 @@ Run on 2026-12-11 on macOS (Apple silicon), Node v26.12.1, Python 3.12:
 | `pytest` on both `aeros_ai` directories | 19 passed |
 
 `pnpm dev` was not run as part of that check. CI
-([.github/workflows/build.yml](.github/workflows/build.yml)) runs the same
-web and Python steps on every push to `master` and on pull requests.
+([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs the same
+web and Python steps on every push to `master` and on pull requests once
+they have an approving review.
 
 ## Repository layout
 
@@ -143,7 +144,7 @@ demonstrated or approved.
 
 - Every human-authored pull request must close an issue in this repository
   (`Fixes #<n>`). This is checked by the
-  [linked-issue workflow](.github/workflows/linked-issue.yml).
+  [PR policy workflow](.github/workflows/pr-policy.yml).
 - Fill in the [pull request template](.github/PULL_REQUEST_TEMPLATE.md),
   including the validation and safety checklist. List only checks you
   actually ran, and do not describe planned controls as tested or certified.

@@ -1,0 +1,109 @@
+# Every push and pull-request check for this repository: the web and Python
+# builds and tests, plus the workflow guard. governance/workflows.json in
+# embeddedos-org/.github limits this repository to a fixed set of workflow
+# files; add a job to an existing file instead of adding a file.
+#
+# Minimal build CI for eos-aero.
+# The web app (AeroSwift/software/web_app) is pnpm + Vite + TypeScript;
+# aeros_ai ships two standalone Python files per airframe, each with a
+# pytest suite alongside it. This validates typecheck + production build,
+# the vitest suites, py_compile, and the aeros_ai tests.
+# Code review is handled by the daily improvement loop, not bots.
+#
+# Pull requests get CI/CD only after review. On a pull request only the
+# workflow guard runs until the pull request has an approving review from a
+# maintainer or a trusted review bot (reusable-approval-gate.yml in
+# embeddedos-org/.github); the approval itself (pull_request_review) then
+# starts the CI/CD jobs, and later pushes to an approved pull request run them
+# again. Push runs are not gated.
+#
+# This file was build.yml (workflow name "Build"); its jobs keep their
+# events: push to master and pull requests into any branch. build.yml had no
+# permissions block, so these jobs still run with the org default token.
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  pull_request_review:
+    types: [submitted]
+  # Lets a maintainer start CI/CD by hand (gh workflow run ci.yml --ref <branch>).
+  workflow_dispatch:
+
+concurrency:
+  # A review that is not an approval starts a run whose jobs all skip; give it
+  # its own group so it never cancels a CI run that is in progress.
+  group: ci-${{ github.event.pull_request.number || github.ref }}${{ github.event_name == 'pull_request_review' && github.event.review.state != 'approved' && format('-review-{0}', github.run_id) || '' }}
+  cancel-in-progress: ${{ github.event_name != 'push' }}
+
+jobs:
+  # CI/CD gate: 'true' for every non-pull-request event, and for a pull
+  # request with an approving review (scripts/check_pr_approval.py in
+  # embeddedos-org/.github).
+  approval:
+    if: github.event_name != 'pull_request_review' || github.event.review.state == 'approved'
+    # The gate reads the pull request's reviews; a called workflow cannot
+    # have more permissions than its caller grants.
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: embeddedos-org/.github/.github/workflows/reusable-approval-gate.yml@master
+
+  # Runs on every pull request, approved or not, and every push; not again
+  # for a review. Fails when .github/workflows/ holds a file that
+  # governance/workflows.json does not allow.
+  workflow-guard:
+    permissions:
+      contents: read
+    uses: embeddedos-org/.github/.github/workflows/reusable-workflow-guard.yml@master
+
+  # Was build.yml.
+  web:
+    needs: approval
+    if: needs.approval.outputs.approved == 'true'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: AeroSwift/software/web_app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.4.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: AeroSwift/software/web_app/pnpm-lock.yaml
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm check
+      # The client vitest suites (TelemetryContext.test.ts from #8,
+      # TelemetryClimate.test.ts from #10) existed on master but nothing ran
+      # them, so the fixes they pin could have regressed silently.
+      # `vitest run` exits 1 when it collects no test files, so a suite that
+      # is deleted or moved out from under this step fails the job instead of
+      # reporting green -- the same fail-closed property as the pytest step
+      # below.
+      - run: pnpm test
+      - run: pnpm build
+
+  # Was build.yml.
+  python:
+    needs: approval
+    if: needs.approval.outputs.approved == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile AeroSwift-Transit/software/aeros_ai/energy_optimizer.py AeroSwift-Personal/software/aeros_ai/energy_optimizer.py
+      - run: pip install numpy pytest
+      # Both aeros_ai directories hold a module named energy_optimizer, so
+      # they are collected in one session by path; the test files load their
+      # own module by path to keep the two apart.
+      # pytest exits 5 when it collects nothing, so an empty or mis-pathed
+      # suite fails this job instead of reporting green.
+      - run: pytest AeroSwift-Personal/software/aeros_ai AeroSwift-Transit/software/aeros_ai
